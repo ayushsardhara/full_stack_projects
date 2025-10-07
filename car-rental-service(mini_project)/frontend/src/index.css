@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply min-h-screen text-slate-900;
+    /* Use a plain CSS gradient to avoid applying color-stop utilities here */
+    background-image: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #eef2f7 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand text-white shadow hover:bg-brand-dark transition; }
+  .btn-secondary { @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 transition; }
+  .card { @apply bg-white rounded-xl shadow-sm ring-1 ring-slate-200 hover:shadow-md transition; }
+}

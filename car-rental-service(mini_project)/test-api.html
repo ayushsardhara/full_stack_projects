@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Connection Test</h1>
+    <button onclick="testAPI()">Test API Connection</button>
+    <div id="result"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                console.log('Testing API connection...');
+                const response = await axios.post('http://localhost:3000/api/auth/login', {
+                    email: 'ayushsardhara@gmail.com',
+                    password: 'ayush'
+                });
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ Success!</h3>
+                    <p>User: ${response.data.user.name}</p>
+                    <p>Role: ${response.data.user.role}</p>
+                    <p>Email: ${response.data.user.email}</p>
+                `;
+                console.log('API test successful:', response.data);
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3>❌ Error!</h3>
+                    <p>Error: ${error.message}</p>
+                    <p>Status: ${error.response?.status}</p>
+                    <p>Data: ${JSON.stringify(error.response?.data)}</p>
+                `;
+                console.error('API test failed:', error);
+            }
+        }
+    </script>
+</body>
+</html>
